@@ -1,0 +1,156 @@
+{
+  "name": "Journal It",
+  "actions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.detect.text",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "Type": "ExtensionInput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "5BF99DA0-1E20-4938-800A-4B61EB67A251"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.date",
+      "WFWorkflowActionParameters": {
+        "UUID": "C9995668-7A09-400D-8E14-B976C7F0148F"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.format.date",
+      "WFWorkflowActionParameters": {
+        "WFDateFormatStyle": "Custom",
+        "WFDateFormat": "yyyy-MM-dd",
+        "UUID": "86975168-E5A8-4730-B3C1-A1079319FF88",
+        "WFDate": {
+          "Value": {
+            "string": "\ufffc",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "C9995668-7A09-400D-8E14-B976C7F0148F",
+                "Type": "ActionOutput",
+                "OutputName": "Date"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "WFHTTPHeaders": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFKey": {
+                  "Value": {
+                    "string": "Authorization"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFItemType": 0,
+                "WFValue": {
+                  "Value": {
+                    "string": "Bearer 7c54481e3583a3bc8ea79fd98f3141a9db8118b5811a6c657b058a69358d511b"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "ShowHeaders": true,
+        "UUID": "E1FCE276-6FB8-4234-8C5D-F7B5CFDEDAAB",
+        "WFURL": "https://journal-sync.vercel.app/api/journal",
+        "WFJSONValues": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFKey": {
+                  "Value": {
+                    "string": "text"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFItemType": 0,
+                "WFValue": {
+                  "Value": {
+                    "string": "\ufffc",
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "OutputUUID": "5BF99DA0-1E20-4938-800A-4B61EB67A251",
+                        "Type": "ActionOutput",
+                        "OutputName": "Text"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFKey": {
+                  "Value": {
+                    "string": "creation_date"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFItemType": 0,
+                "WFValue": {
+                  "Value": {
+                    "string": "\ufffc",
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "OutputUUID": "86975168-E5A8-4730-B3C1-A1079319FF88",
+                        "Type": "ActionOutput",
+                        "OutputName": "Formatted Date"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "WFHTTPMethod": "POST"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
+      "WFWorkflowActionParameters": {
+        "WFNotificationActionBody": {
+          "Value": {
+            "string": "\ufffc",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "E1FCE276-6FB8-4234-8C5D-F7B5CFDEDAAB",
+                "Type": "ActionOutput",
+                "OutputName": "Contents of URL"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "UUID": "221AEE3C-5911-4DFF-A137-E25BD0AC359A",
+        "WFNotificationActionSound": false,
+        "WFNotificationActionTitle": "Journal Synced"
+      }
+    }
+  ],
+  "showInShareSheet": true,
+  "inputTypes": [
+    "WFStringContentItem",
+    "WFRichTextContentItem"
+  ],
+  "workflowTypes": [
+    "NCWidget",
+    "ActionExtension"
+  ]
+}

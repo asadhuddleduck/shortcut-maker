@@ -1,0 +1,17 @@
+{
+  "name": "Hello World Test",
+  "actions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.showresult",
+      "WFWorkflowActionParameters": {
+        "Text": {
+          "Value": {
+            "attachmentsByRange": {},
+            "string": "Hello World! Created by shortcut-maker CLI."
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    }
+  ]
+}
